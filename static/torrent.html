@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>TrSense</title>
+    <link rel="stylesheet" href="/static/style.css">
+  </head>
+  <body>
+  <div class="content">
+  <div id="torrent">
+    <div class="title">{{.Name}}</div>
+    <div class="section">
+        <table>
+            <tr><td>ID:</td> <td>{{.ID}}</td></tr>
+            <tr><td>Status:</td><td>{{.Status}}</td>
+            <tr><td>Added Date:</td><td>{{.AddedDate}}</td></tr>
+            <tr><td>Finished Date:</td><td>{{.DoneDate}}</td></tr>
+            <tr><td>Ratio:</td><td>{{.UploadRatio}}</td></tr>
+            <tr><td>Uploaded Size:</td><td>{{.Uploaded}}</td></tr>
+            <tr><td>Total Size:</td><td>{{.TotalSize}}</td></tr>
+            <tr><td>Download Dir:</td><td>{{.DownloadDir}}</td></tr>
+            <tr><td>Hash:</td><td>{{.HashString}}</td></tr>
+        </table>
+    </div>
+    <div class="section">
+        <table>
+        <tr>
+            <th></th>
+            <th>IP</th>
+            <th>Port</th>
+            <th>Down Rate</th>
+            <th>Up Rate</th>
+            <th>Status</th>
+            <th>Client</th>
+        </tr>
+        {{range .Peers}}
+        <tr>
+            <td>{{.Country}}</td>
+            <td>{{.Address}}</td>
+            <td>{{.Port}}</td>
+            <td>{{.RateDownload}}</td>
+            <td>{{.RateUpload}}</td>
+            <td>{{.Status}}</td>
+            <td>{{.ClientName}}</td>
+        </tr>
+        {{end}}
+        </table>
+    </div>
+    <div class="section">
+        <table>
+        <tr>
+            <th>Host</th>
+            <th>Seeder</th>
+            <th>Leecher</th>
+            <th>Announce time</th>
+            <th>Status</th>
+            <th>Scrape time</th>
+            <th>Status</th>
+        </tr>
+        {{range .Trackers}}
+        <tr>
+            <td>{{.Host}}</td>
+            <td>{{.SeederCount}}</td>
+            <td>{{.LeecherCount}}</td>
+            <td>{{.LastAnnounceTime}}</td>
+            <td>{{.LastAnnounceStatus}}</td>
+            <td>{{.LastScrapeTime}}</td>
+            <td>{{.LastScrapeStatus}}</td>
+        </tr>
+        {{end}}
+        </table>
+    </div>
+    <div class="files">
+    </div>
+  </div>
+  </div>
+  </body>
+<!-- </html> -->

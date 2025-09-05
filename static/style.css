@@ -1,0 +1,26 @@
+font-family: sans, sans-serif;
+font-size: 10pt;
+
+.content table {
+    border-spacing: 0;
+    width: 100%;
+    border: 1px solid #DDDDDD;
+}
+
+.content th {
+    cursor: pointer;
+}
+
+.content th, td {
+    text-align: left;
+    padding: 5px;
+}
+
+.content th {
+    background-color: #666666;
+    color: #EEEEEE;
+}
+
+#torrent .title {
+    margin-bottom: 50px;
+}
